@@ -1,16 +1,23 @@
 User-agent: *
-Disallow:
+Allow: /
 
+# AI crawler access for public content, matching Discipline Rewards.
 User-agent: GPTBot
-Disallow: /
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
 
 User-agent: ClaudeBot
-Disallow: /
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
 
 User-agent: Bytespider
-Disallow: /
-
-User-agent: Amazonbot
-Disallow: /
+Allow: /
 
 Sitemap: https://www.frankmesa.com/sitemap.xml
