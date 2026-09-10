@@ -7,6 +7,20 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 604800,
   },
+  async rewrites() {
+    return [
+      { source: '/', destination: '/frank/index.html' },
+      { source: '/privacy', destination: '/frank/privacy.html' },
+    ]
+  },
+  async headers() {
+    return [
+      {
+        source: '/old/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
+      },
+    ]
+  },
 }
 
 export default nextConfig

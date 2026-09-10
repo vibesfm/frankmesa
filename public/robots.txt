@@ -13,4 +13,4 @@ Disallow: /
 User-agent: Amazonbot
 Disallow: /
 
-Sitemap: https://frankmesa.com/sitemap.xml
+Sitemap: https://www.frankmesa.com/sitemap.xml
