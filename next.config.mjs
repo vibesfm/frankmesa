@@ -11,6 +11,7 @@ const nextConfig = {
     return [
       { source: '/', destination: '/frank/index.html' },
       { source: '/privacy', destination: '/frank/privacy.html' },
+      { source: '/writing/what-25-years-in-business-taught-me-before-becoming-a-founder', destination: '/frank/writing/what-25-years-in-business-taught-me-before-becoming-a-founder.html' },
     ]
   },
   async headers() {

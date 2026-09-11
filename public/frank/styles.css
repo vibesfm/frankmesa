@@ -146,6 +146,11 @@ figcaption>span:first-child{color:var(--ink);font-weight:700;text-transform:uppe
 .topic:last-child{border-bottom:1px solid #c9c5bd}
 .topic>div{display:flex;justify-content:space-between;gap:10px;margin-bottom:13px;font-size:8px;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);font-weight:700}
 .topic h3{font-family:var(--serif);font-weight:400;font-size:27px;letter-spacing:-.6px;line-height:1.25}
+.topic-published{padding:0}
+.topic-link{display:block;padding-block:25px 30px}
+.topic-link>div{display:flex;justify-content:space-between;gap:10px;margin-bottom:13px;font-size:8px;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.topic-link>div>span:last-child{color:var(--rust)}
+.topic-link:hover h3{color:var(--rust)}
 .invitation{padding-block:117px}
 .invitation>.eyebrow{display:flex;align-items:center;gap:15px;margin-bottom:32px}
 .invitation h2{font-size:clamp(43px,5.5vw,79px);line-height:1.12;max-width:1150px;letter-spacing:-3.1px}

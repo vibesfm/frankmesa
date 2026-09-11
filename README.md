@@ -8,6 +8,7 @@ This repository is linked to Vercel project `v0-personal-website-build` (`prj_uk
 
 - `/` serves `public/frank/index.html` through the Next.js rewrite in `next.config.mjs`.
 - `/privacy` serves `public/frank/privacy.html`.
+- `/writing/what-25-years-in-business-taught-me-before-becoming-a-founder` serves the first published article from `public/frank/writing/`, with reading styles in `public/frank/article.css`. The homepage links to it and the sitemap includes it.
 - Styles, scripts, fonts, and images are self-contained in `public/frank/`.
 - The contact form prepares an email draft to `frank@franklyaf.com`; the visitor reviews and sends it in their email application.
 - The homepage is the approved page originally developed at `franklyaf.com/frank`. Future production edits belong in this repository.
