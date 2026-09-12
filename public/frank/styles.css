@@ -72,6 +72,9 @@ figcaption>span:first-child{color:var(--ink);font-weight:700;text-transform:uppe
 .fact:first-child{border-left:0;padding-left:0}
 .fact-number{font-family:var(--serif);font-size:46px;letter-spacing:-2.5px;line-height:1.1;display:block;margin-bottom:12px}
 .fact-number>span{font-size:30px;vertical-align:5px;color:var(--rust);margin-left:2px}
+.fact-number.fact-award{font-size:clamp(25px,2.65vw,38px);letter-spacing:-1.5px;white-space:nowrap;min-height:50.6px;display:flex;align-items:center;gap:.16em}
+.fact-award small{font-family:var(--sans);font-size:.36em;font-weight:700;letter-spacing:0;color:var(--rust);margin-inline:.15em}
+@media(max-width:700px){.fact-number.fact-award{font-size:clamp(23px,6.4vw,38px);min-height:44px}}
 .fact p{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.1px;line-height:1.7}
 .fact-number .footnote-ref{display:inline-block;padding:4px 7px;font-family:var(--sans);font-size:17px;letter-spacing:0;vertical-align:top;color:var(--rust)}
 .footnote{font-size:9px;line-height:1.7;color:var(--muted);margin-top:13px;scroll-margin-top:120px}
