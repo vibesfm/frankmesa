@@ -18,6 +18,7 @@
 .article-body{min-width:0;font-size:17px;line-height:1.95;color:#40403b}
 .article-body>p{margin-bottom:22px}
 .article-body>p:first-child{font-family:var(--serif);font-size:29px;line-height:1.5;letter-spacing:-.5px;color:var(--ink);margin-bottom:30px}
+.article-layout--essay .article-body>p:first-child{font:inherit;letter-spacing:inherit;color:inherit;margin-bottom:22px}
 .article-body h2{font-size:clamp(28px,3vw,38px);line-height:1.22;letter-spacing:-.9px;color:var(--ink);margin:56px 0 24px;scroll-margin-top:115px;text-wrap:balance}
 .article-body strong{font-weight:750;color:#292925}
 .article-body .product-mention,.article-body .product-mention:hover,.article-body .product-mention:visited{color:#292925;font-weight:750;text-decoration:none}
