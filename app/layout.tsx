@@ -1,3 +1,4 @@
+import Script from "next/script";
 import React from "react"
 import type { Metadata } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
@@ -22,7 +23,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${_inter.variable} ${_playfair.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">{children}<Script src="/site-analytics.js" strategy="afterInteractive" />
+      </body>
     </html>
   )
 }
