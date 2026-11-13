@@ -8,6 +8,7 @@ import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
 
 export const metadata: Metadata = {
+  description: 'Florida-based commercial talent available for commercial, brand, and corporate productions across Florida.',
   title: "Frank Mesa | Commercial Talent — Archive",
   robots: { index: false, follow: false, noarchive: true },
   alternates: { canonical: "https://www.frankmesa.com/old" },

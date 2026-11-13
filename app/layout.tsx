@@ -9,8 +9,9 @@ const _inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const _playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' })
 
 export const metadata: Metadata = {
-  title: 'Frank Mesa | Commercial Talent',
-  description: 'Florida-based commercial talent available for commercial, brand, and corporate productions across Florida.',
+  // Public pages use static HTML rewrites; this is the fallback 404 metadata.
+  title: 'Page not found | Frank Mesa',
+  description: 'This page could not be found. Explore Frank Mesa’s products, partnerships, and writing.',
   icons: {
     icon: '/favicon.png',
   },

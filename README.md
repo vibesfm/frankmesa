@@ -28,3 +28,11 @@ That folder contains a source ZIP, a verified Git bundle, SHA-256 checksums, and
 ## Development and verification
 
 Use the existing lockfile with `pnpm install --frozen-lockfile`, then `pnpm build` and `pnpm start`. Verify `/`, `/old`, `/privacy`, `/robots.txt`, and `/sitemap.xml` before publishing. The historical crawler `410` rules in `proxy.ts` are retained.
+
+## Search and sharing
+
+Legacy `/frank` HTML URLs permanently redirect to their clean canonical URLs, while internal rewrites still serve the static files. Keep `/frank/` asset URLs available. The apex-to-www 308 is also configured separately in Vercel's project-domain settings.
+
+The homepage and articles share Person/Organization schema. Article publication dates are September 11 and September 14, 2026, confirmed by Frank. The sitemap includes only the three indexable URLs and omits unverified modification dates. Conventional icons, `/llms.txt`, a 1200x630 share image, and scoped security headers are included.
+
+Run `SEO_CHECK_BASE` against a running server with `node scripts/verify-seo-audit.mjs` (default `http://localhost:3126`). `scripts/verify-seo-live-browser.js` runs through Playwright CLI's `run-code --filename` option to inspect live redirects and metadata. The browser check also reports the separate Frankly family URL cleanup without changing those sites.
