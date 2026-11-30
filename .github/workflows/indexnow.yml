@@ -1,0 +1,27 @@
+name: IndexNow
+
+on: deployment_status
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment_status.creator.login == 'vercel[bot]' &&
+      (github.event.deployment.production_environment == true ||
+       startsWith(github.event.deployment_status.environment, 'Production') ||
+       startsWith(github.event.deployment.environment, 'Production'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.deployment.sha }}
+          persist-credentials: false
+      - run: node scripts/indexnow-ping.mjs
+        env:
+          VERCEL_ENV: production
+          INDEXNOW_KEY: 'b5604f924d6ef4c8b41d50af86cec21e'
