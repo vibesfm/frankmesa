@@ -37,7 +37,7 @@ const nextConfig = {
   },
   async headers() {
     return [
-      ...['/', '/privacy', '/guides', '/frank/guides.html', '/writing/:path*', '/old/:path*'].map(source => ({
+      ...['/', '/privacy', '/guides', '/frank/guides.html', '/500', '/500/', '/writing/:path*', '/old/:path*'].map(source => ({
         source,
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -46,7 +46,7 @@ const nextConfig = {
           { key: 'Content-Security-Policy', value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests" },
         ],
       })),
-      ...['/old/:path*', '/guides', '/frank/guides.html'].map(source => ({
+      ...['/old/:path*', '/guides', '/frank/guides.html', '/500', '/500/'].map(source => ({
         source,
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
       })),
