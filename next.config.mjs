@@ -14,6 +14,7 @@ const nextConfig = {
         ...[`/frank/writing/${slug}.html`, `/frank/writing/${slug}.html/`, `/frank/writing/${slug}`, `/frank/writing/${slug}/`].map(source => ({ source, destination: `${origin}/writing/${slug}`, permanent: true })),
         { source: `/writing/${slug}/`, destination: `${origin}/writing/${slug}`, permanent: true },
       ]),
+      { source: '/guides/', destination: '/guides', permanent: true },
       ...['/frank/privacy.html', '/frank/privacy.html/', '/frank/privacy', '/frank/privacy/', '/privacy/'].map(source => ({ source, destination: `${origin}/privacy`, permanent: true })),
       { source: '/:path*', has: [{ type: 'host', value: 'frankmesa.com' }], destination: `${origin}/:path*`, permanent: true },
     ]
@@ -29,13 +30,14 @@ const nextConfig = {
     return [
       { source: '/', destination: '/frank/index.html' },
       { source: '/privacy', destination: '/frank/privacy.html' },
+      { source: '/guides', destination: '/frank/guides.html' },
       { source: '/writing/building-small-products-without-unnecessary-subscriptions-or-complexity', destination: '/frank/writing/building-small-products-without-unnecessary-subscriptions-or-complexity.html' },
       { source: '/writing/what-25-years-in-business-taught-me-before-becoming-a-founder', destination: '/frank/writing/what-25-years-in-business-taught-me-before-becoming-a-founder.html' },
     ]
   },
   async headers() {
     return [
-      ...['/', '/privacy', '/writing/:path*', '/old/:path*'].map(source => ({
+      ...['/', '/privacy', '/guides', '/frank/guides.html', '/writing/:path*', '/old/:path*'].map(source => ({
         source,
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -44,10 +46,10 @@ const nextConfig = {
           { key: 'Content-Security-Policy', value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests" },
         ],
       })),
-      {
-        source: '/old/:path*',
+      ...['/old/:path*', '/guides', '/frank/guides.html'].map(source => ({
+        source,
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
-      },
+      })),
     ]
   },
 }
