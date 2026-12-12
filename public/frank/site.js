@@ -36,28 +36,53 @@
     window.matchMedia('(min-width: 981px)').addEventListener('change', () => closeMenu());
   }
 
-  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if ('IntersectionObserver' in window && !motionPreference.matches) {
-    const reveals = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.remove('will-reveal');
-          revealObserver.unobserve(entry.target);
+  // Highlight the current section and track reading progress on essays.
+  const progress = document.querySelector('.reading-progress');
+  const article = document.querySelector('.article-body');
+  const sections = [...document.querySelectorAll('main > section, .article-body h2[id]')];
+  const links = document.querySelectorAll('.primary-nav a[href^="#"], .article-contents a');
+  if (progress || links.length) {
+    let active;
+    const updatePosition = () => {
+      const marker = document.querySelector('.site-header').offsetHeight + 60;
+      let current;
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > marker) break;
+        current = section;
+      }
+      if (active !== current) {
+        active = current;
+        for (const link of links) {
+          if (active?.id && link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
         }
-      });
-    }, { threshold: 0.08 });
-    reveals.forEach((element) => {
-      if (element.getBoundingClientRect().top > window.innerHeight) {
-        element.classList.add('will-reveal');
-        revealObserver.observe(element);
       }
-    });
-    motionPreference.addEventListener('change', (event) => {
-      if (event.matches) {
-        reveals.forEach((element) => element.classList.remove('will-reveal'));
-        revealObserver.disconnect();
+      if (progress && article) {
+        const end = article.getBoundingClientRect().bottom + scrollY - innerHeight;
+        progress.style.transform = 'scaleX(' + Math.min(1, scrollY / Math.max(1, end)) + ')';
       }
+    };
+    updatePosition();
+    window.addEventListener('scroll', updatePosition, { passive: true });
+    window.addEventListener('resize', updatePosition);
+    window.addEventListener('load', updatePosition);
+  }
+
+  const copy = document.querySelector('.copy-email');
+  if (copy && navigator.clipboard?.writeText) {
+    copy.hidden = false;
+    const address = document.querySelector('.direct-email a').href.slice('mailto:'.length);
+    const result = document.querySelector('.copy-status');
+    let timer;
+    copy.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(address);
+        result.textContent = 'Copied';
+      } catch {
+        result.textContent = 'Select and copy the address above.';
+      }
+      timer = setTimeout(() => { result.textContent = ''; }, 3500);
     });
   }
 
@@ -77,7 +102,7 @@
       const subject = `${data.get('reason')} — ${String(data.get('name')).trim()}`;
       const mailto = `mailto:frank@franklyaf.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       const status = document.querySelector('#form-status');
-      status.textContent = 'Your email draft is ready. Finish sending it in your email app. If it did not open, email frank@franklyaf.com directly; your message is still here.';
+      status.textContent = 'Review and send the draft in your email app. If it didn’t open, copy your message and email frank@franklyaf.com directly.';
       window.location.href = mailto;
     });
   }
