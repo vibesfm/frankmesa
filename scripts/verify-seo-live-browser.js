@@ -17,7 +17,7 @@ async (page) => {
     const extra=await page.evaluate(()=>({published:[...document.querySelectorAll('time')].map(n=>({date:n.dateTime,text:n.textContent})),share:document.querySelector('meta[property="og:image"]')?.content}));
     results.push({route,status:response.status(),contentType:headers['content-type'],security:{nosniff:headers['x-content-type-options'],referrer:headers['referrer-policy'],csp:headers['content-security-policy']},...data,...extra});
   }
-  for(const route of ['/favicon.ico','/apple-touch-icon.png','/frank/assets/frank-mesa-share-1200.jpg','/robots.txt']) {
+  for(const route of ['/favicon.ico','/apple-touch-icon.png','/frank/assets/frank-mesa-share-signed.jpg','/robots.txt']) {
     const response=await page.goto(origin+route,{waitUntil:'domcontentloaded'});const headers=await response.allHeaders();
     const data=await page.evaluate(()=>({image:[...document.images].map(n=>({width:n.naturalWidth,height:n.naturalHeight,loaded:n.complete})),body:document.body.innerText.slice(0,1000)}));
     results.push({route,status:response.status(),contentType:headers['content-type'],bytes:(await response.body()).length,...data});
