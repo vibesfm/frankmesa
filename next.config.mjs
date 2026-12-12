@@ -30,6 +30,7 @@ const nextConfig = {
     return [
       { source: '/', destination: '/frank/index.html' },
       { source: '/privacy', destination: '/frank/privacy.html' },
+      { source: '/guides/download', destination: '/frank/guide-download.html' },
       { source: '/guides', destination: '/frank/guides.html' },
       { source: '/writing/building-small-products-without-unnecessary-subscriptions-or-complexity', destination: '/frank/writing/building-small-products-without-unnecessary-subscriptions-or-complexity.html' },
       { source: '/writing/what-25-years-in-business-taught-me-before-becoming-a-founder', destination: '/frank/writing/what-25-years-in-business-taught-me-before-becoming-a-founder.html' },
@@ -37,7 +38,7 @@ const nextConfig = {
   },
   async headers() {
     return [
-      ...['/', '/privacy', '/guides', '/frank/guides.html', '/500', '/500/', '/writing/:path*', '/old/:path*'].map(source => ({
+      ...['/', '/privacy', '/guides', '/frank/guides.html', '/guides/download', '/frank/guide-download.html', '/500', '/500/', '/writing/:path*', '/old/:path*'].map(source => ({
         source,
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -46,7 +47,7 @@ const nextConfig = {
           { key: 'Content-Security-Policy', value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests" },
         ],
       })),
-      ...['/old/:path*', '/guides', '/frank/guides.html', '/500', '/500/'].map(source => ({
+      ...['/old/:path*', '/guides', '/frank/guides.html', '/guides/download', '/frank/guide-download.html', '/500', '/500/'].map(source => ({
         source,
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
       })),

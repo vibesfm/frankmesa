@@ -33,7 +33,7 @@
       </aside>
     </div>
 
-    <article aria-labelledby="guide-title">
+    <article aria-labelledby="guide-title" data-guide id="they-went-quiet-now-what">
       <div class="shell featured">
         <a class="sleeve" href="/frank/assets/guides/they-went-quiet-cover.png" data-preview aria-label="Enlarge cover of They Went Quiet. Now What?">
               <img src="/frank/assets/guides/they-went-quiet-cover.png" alt="They Went Quiet. Now What?" width="907" height="1280" fetchpriority="high">
@@ -46,7 +46,8 @@
           <p class="edition">8-page PDF <span>·</span> $4.99 USD</p>
           <div class="actions">
             <a class="button" href="#guide-preview">Preview the guide <svg class="arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
-            <button type="button" disabled>Buy PDF <span>·</span> Coming soon</button>
+            <button type="button" data-wait disabled>Buy PDF <span>·</span> Coming soon</button>
+            <button class="buy" type="button" data-buy aria-label="Buy They Went Quiet. Now What? PDF for $4.99 USD" hidden disabled>Buy PDF</button>
           </div>
         </div>
       </div>
@@ -105,7 +106,7 @@
 
     <section class="library" aria-labelledby="catalog-title" id="more-guides">
       <div class="shell">
-        <p class="section-label"><span class="section-number">03</span><span class="orange-line"></span> Coming soon</p>
+        <p class="section-label"><span class="section-number">03</span><span class="orange-line"></span> Guide library</p>
         <div class="catalog-heading">
           <h2 id="catalog-title">More <em>guides.</em></h2>
           <div class="filters" role="group" aria-label="Filter by topic" hidden>
@@ -115,7 +116,7 @@
           </div>
         </div>
         <ul class="guide-list" role="list">
-          <li class="guide-card" data-category="Sales">
+          <li class="guide-card" data-guide id="earn-the-second-call" data-category="Sales">
             <a class="sleeve" href="/frank/assets/guides/earn-the-second-call-cover.png" data-preview aria-label="Enlarge cover of Earn the Second Call">
               <img src="/frank/assets/guides/earn-the-second-call-cover.png" alt="Earn the Second Call" width="907" height="1280" loading="lazy">
               <span class="magnify"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
@@ -123,9 +124,9 @@
             <p class="category">Sales <span>·</span> 6 pages</p>
             <h3>Earn the Second Call</h3>
             <p>Use the first sales call to uncover a real problem, understand why it matters, and agree on a next step.</p>
-            <p class="coming">$4.99 USD <span>Coming soon</span></p>
+            <p class="coming">$4.99 USD <span data-wait>Coming soon</span><button class="buy" type="button" data-buy aria-label="Buy Earn the Second Call PDF for $4.99 USD" hidden disabled>Buy PDF</button></p>
           </li>
-          <li class="guide-card" data-category="Sales">
+          <li class="guide-card" data-guide id="who-can-actually-say-yes" data-category="Sales">
             <a class="sleeve" href="/frank/assets/guides/who-can-actually-say-yes-cover.png" data-preview aria-label="Enlarge cover of Who Can Actually Say Yes?">
               <img src="/frank/assets/guides/who-can-actually-say-yes-cover.png" alt="Who Can Actually Say Yes?" width="907" height="1280" loading="lazy">
               <span class="magnify"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
@@ -133,9 +134,9 @@
             <p class="category">Sales <span>·</span> 6 pages</p>
             <h3>Who Can Actually Say Yes?</h3>
             <p>Map who funds the deal, who can stop it, and who can sign so you know whose approval you still need.</p>
-            <p class="coming">$4.99 USD <span>Coming soon</span></p>
+            <p class="coming">$4.99 USD <span data-wait>Coming soon</span><button class="buy" type="button" data-buy aria-label="Buy Who Can Actually Say Yes? PDF for $4.99 USD" hidden disabled>Buy PDF</button></p>
           </li>
-          <li class="guide-card" data-category="Sales">
+          <li class="guide-card" data-guide id="the-deal-update-your-vp-will-read" data-category="Sales">
             <a class="sleeve" href="/frank/assets/guides/the-deal-update-your-vp-will-read-cover.png" data-preview aria-label="Enlarge cover of The Deal Update Your VP Will Read">
               <img src="/frank/assets/guides/the-deal-update-your-vp-will-read-cover.png" alt="The Deal Update Your VP Will Read" width="907" height="1280" loading="lazy">
               <span class="magnify"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
@@ -143,9 +144,9 @@
             <p class="category">Sales <span>·</span> 6 pages</p>
             <h3>The Deal Update Your VP Will Read</h3>
             <p>Write a five-line deal update that shows what changed, what’s at risk, and what decision you need.</p>
-            <p class="coming">$4.99 USD <span>Coming soon</span></p>
+            <p class="coming">$4.99 USD <span data-wait>Coming soon</span><button class="buy" type="button" data-buy aria-label="Buy The Deal Update Your VP Will Read PDF for $4.99 USD" hidden disabled>Buy PDF</button></p>
           </li>
-          <li class="guide-card" data-category="Sales leadership">
+          <li class="guide-card" data-guide id="run-the-room" data-category="Sales leadership">
             <a class="sleeve" href="/frank/assets/guides/run-the-room-cover.png" data-preview aria-label="Enlarge cover of Run the Room">
               <img src="/frank/assets/guides/run-the-room-cover.png" alt="Run the Room" width="907" height="1280" loading="lazy">
               <span class="magnify"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
@@ -153,9 +154,9 @@
             <p class="category">Sales leadership <span>·</span> 6 pages</p>
             <h3>Run the Room</h3>
             <p>Run a pipeline review that focuses on deals needing a decision and gives each next step an owner and a date.</p>
-            <p class="coming">$4.99 USD <span>Coming soon</span></p>
+            <p class="coming">$4.99 USD <span data-wait>Coming soon</span><button class="buy" type="button" data-buy aria-label="Buy Run the Room PDF for $4.99 USD" hidden disabled>Buy PDF</button></p>
           </li>
-          <li class="guide-card" data-category="Sales leadership">
+          <li class="guide-card" data-guide id="make-the-1-1-count" data-category="Sales leadership">
             <a class="sleeve" href="/frank/assets/guides/make-the-1-1-count-cover.png" data-preview aria-label="Enlarge cover of Make the 1:1 Count">
               <img src="/frank/assets/guides/make-the-1-1-count-cover.png" alt="Make the 1:1 Count" width="907" height="1280" loading="lazy">
               <span class="magnify"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
@@ -163,9 +164,9 @@
             <p class="category">Sales leadership <span>·</span> 6 pages</p>
             <h3>Make the 1:1 Count</h3>
             <p>Use a sales 1:1 to find the issue worth coaching and agree on one thing the rep will try that week.</p>
-            <p class="coming">$4.99 USD <span>Coming soon</span></p>
+            <p class="coming">$4.99 USD <span data-wait>Coming soon</span><button class="buy" type="button" data-buy aria-label="Buy Make the 1:1 Count PDF for $4.99 USD" hidden disabled>Buy PDF</button></p>
           </li>
-          <li class="guide-card" data-category="Sales leadership">
+          <li class="guide-card" data-guide id="why-did-it-slip-again" data-category="Sales leadership">
             <a class="sleeve" href="/frank/assets/guides/why-did-it-slip-again-cover.png" data-preview aria-label="Enlarge cover of Why Did It Slip Again?">
               <img src="/frank/assets/guides/why-did-it-slip-again-cover.png" alt="Why Did It Slip Again?" width="907" height="1280" loading="lazy">
               <span class="magnify"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
@@ -173,9 +174,9 @@
             <p class="category">Sales leadership <span>·</span> 6 pages</p>
             <h3>Why Did It Slip Again?</h3>
             <p>Coach repeated forecast misses by finding the assumption behind the slip and agreeing on what evidence you’ll need next time.</p>
-            <p class="coming">$4.99 USD <span>Coming soon</span></p>
+            <p class="coming">$4.99 USD <span data-wait>Coming soon</span><button class="buy" type="button" data-buy aria-label="Buy Why Did It Slip Again? PDF for $4.99 USD" hidden disabled>Buy PDF</button></p>
           </li>
-          <li class="guide-card" data-category="Sales leadership">
+          <li class="guide-card" data-guide id="missed-quota-now-what" data-category="Sales leadership">
             <a class="sleeve" href="/frank/assets/guides/missed-quota-now-what-cover.png" data-preview aria-label="Enlarge cover of Missed Quota. Now What?">
               <img src="/frank/assets/guides/missed-quota-now-what-cover.png" alt="Missed Quota. Now What?" width="907" height="1280" loading="lazy">
               <span class="magnify"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
@@ -183,9 +184,9 @@
             <p class="category">Sales leadership <span>·</span> 6 pages</p>
             <h3>Missed Quota. Now What?</h3>
             <p>Find what’s holding a rep back after a quota miss and build a two-week coaching plan around behaviors you can observe.</p>
-            <p class="coming">$4.99 USD <span>Coming soon</span></p>
+            <p class="coming">$4.99 USD <span data-wait>Coming soon</span><button class="buy" type="button" data-buy aria-label="Buy Missed Quota. Now What? PDF for $4.99 USD" hidden disabled>Buy PDF</button></p>
           </li>
-          <li class="guide-card" data-category="Sales leadership">
+          <li class="guide-card" data-guide id="you-got-the-job-now-what" data-category="Sales leadership">
             <a class="sleeve" href="/frank/assets/guides/you-got-the-job-now-what-cover.png" data-preview aria-label="Enlarge cover of You Got the Job. Now What?">
               <img src="/frank/assets/guides/you-got-the-job-now-what-cover.png" alt="You Got the Job. Now What?" width="907" height="1280" loading="lazy">
               <span class="magnify"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
@@ -193,9 +194,9 @@
             <p class="category">Sales leadership <span>·</span> 6 pages</p>
             <h3>You Got the Job. Now What?</h3>
             <p>Use your first 30 days as a sales manager to learn the team and the business before deciding how you’ll run it.</p>
-            <p class="coming">$4.99 USD <span>Coming soon</span></p>
+            <p class="coming">$4.99 USD <span data-wait>Coming soon</span><button class="buy" type="button" data-buy aria-label="Buy You Got the Job. Now What? PDF for $4.99 USD" hidden disabled>Buy PDF</button></p>
           </li>
-          <li class="guide-card" data-category="Sales leadership">
+          <li class="guide-card" data-guide id="yesterdays-peer-todays-boss" data-category="Sales leadership">
             <a class="sleeve" href="/frank/assets/guides/yesterdays-peer-todays-boss-cover.png" data-preview aria-label="Enlarge cover of Yesterday’s Peer. Today’s Boss.">
               <img src="/frank/assets/guides/yesterdays-peer-todays-boss-cover.png" alt="Yesterday’s Peer. Today’s Boss." width="907" height="1280" loading="lazy">
               <span class="magnify"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
@@ -203,11 +204,12 @@
             <p class="category">Sales leadership <span>·</span> 6 pages</p>
             <h3>Yesterday’s Peer. Today’s Boss.</h3>
             <p>Set expectations with the people you used to sell alongside and handle the awkward conversations that follow.</p>
-            <p class="coming">$4.99 USD <span>Coming soon</span></p>
+            <p class="coming">$4.99 USD <span data-wait>Coming soon</span><button class="buy" type="button" data-buy aria-label="Buy Yesterday’s Peer. Today’s Boss. PDF for $4.99 USD" hidden disabled>Buy PDF</button></p>
           </li>
         </ul>
       </div>
     </section>
+    <span hidden role="alert" class="purchase-status"></span>
   </main>
   <footer class="dark">
     <div class="shell">

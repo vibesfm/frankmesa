@@ -34,6 +34,58 @@
     });
   }
 
+  const status = document.querySelector('.purchase-status')
+  const pending = new Map()
+  async function loadGuides() {
+    try {
+      const res = await fetch('/api/guides', {cache:'no-store'})
+      if (!res.ok) return
+      const ids = new Set(await res.json())
+      for (const item of document.querySelectorAll('[data-guide]')) {
+        const button = item.querySelector('[data-buy]')
+        const label = item.querySelector('[data-wait]')
+        const ready = ids.has(item.id)
+        label.hidden = ready
+        button.hidden = !ready
+        button.disabled = !ready
+      }
+    } catch { /* The static page is still a working preview. */ }
+  }
+
+  for (const button of document.querySelectorAll('[data-buy]')) {
+    button.addEventListener('click', async () => {
+      const id = button.closest('[data-guide]').id
+      button.disabled = true
+      button.textContent = 'Opening Stripe…'
+      status.hidden = true
+      try {
+        if (!pending.has(id)) pending.set(id, crypto.randomUUID())
+        const res = await fetch('/api/guides/checkout', {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({id, attempt:pending.get(id)}),
+        })
+        if (!res.ok) throw new Error()
+        const {url} = await res.json()
+        if (new URL(url).origin !== 'https://checkout.stripe.com') throw new Error()
+        pending.delete(id)
+        location.assign(url)
+      } catch {
+        button.disabled = false
+        button.textContent = 'Buy PDF'
+        button.after(status)
+        status.textContent = 'Checkout is unavailable. Please try again in a moment.'
+        status.hidden = false
+      }
+    })
+  }
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) {
+      for (const button of document.querySelectorAll('[data-buy]')) button.textContent = 'Buy PDF'
+      loadGuides()
+    }
+  })
+  loadGuides()
+
   if (!navigator.clipboard?.writeText) return;
   for (const button of document.querySelectorAll('[data-copy]')) {
     const text = document.getElementById(button.dataset.copy);

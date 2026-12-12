@@ -141,3 +141,18 @@ html:has(dialog[open]) { overflow: hidden }
   .filters button { font-size: 12px; padding-inline: 10px }
   .prompt summary { font-size: 14px }
 }
+[data-guide] { scroll-margin-top: 24px }
+.guides-page .buy {
+  background: var(--ink); color: var(--paper); font: 800 14px/1.3 var(--sans);
+  cursor: pointer; border: none; border-radius: 32px; padding: 12px 20px; min-height: 44px
+}
+.guides-page .buy:hover { background: var(--rust) }
+.guides-page .buy:disabled { cursor: wait; opacity: .7 }
+.actions:has(.buy:not([hidden])) a { background: transparent; color: var(--ink); border: 1px solid var(--ink) }
+.coming { align-items: center; flex-wrap: wrap; gap: 10px }
+.purchase-status { flex-basis: 100%; font-size: 14px; color: var(--rust) }
+.delivery { max-width: 700px; padding: 9vh 0; text-align: center }
+.delivery img, .delivery .section-label { margin: 0 auto 28px; justify-content: center }
+.delivery em { color: var(--rust) }
+.delivery p:not(.section-label) { color: var(--muted); margin: 26px auto; max-width: 43ch }
+.delivery a { color: var(--ink) }
