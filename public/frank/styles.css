@@ -366,7 +366,7 @@ p { text-wrap: pretty }
 .visibility-grid h2 em { color:#446251 }
 .visibility .button { margin-top:26px }
 .visibility .button span { font-size:20px; line-height:1 }
-.visibility-art { background:radial-gradient(ellipse at top right,#324e40,transparent 75%),#101c18; color:#f4f2e9; position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(28px,3.4vw,52px); gap:40px }
+.visibility-art { border-radius:20px; background:radial-gradient(ellipse at top right,#324e40,transparent 75%),#101c18; color:#f4f2e9; position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(28px,3.4vw,52px); gap:40px }
 .visibility-art>svg { position:absolute; width:100%; top:-31%; right:-36%; opacity:.075; transform:rotate(-12deg); z-index:-1 }
 .v-brand { display:flex; align-items:center; gap:8px; font:500 30px/1 var(--serif); letter-spacing:-.055em }
 .v-brand svg { width:42px; margin-left:-4px }
@@ -379,6 +379,7 @@ p { text-wrap: pretty }
 .visibility-services h3 { font:500 clamp(24px,2vw,30px)/1.2 var(--serif); letter-spacing:-.04em }
 .visibility-services p { color:#414942; font-size:15px; margin-top:9px }
 @media(max-width:760px) {
+  .visibility-art { border-radius:16px }
   .visibility-grid,.visibility-services { grid-template-columns:1fr; gap:28px }
   .visibility-services { margin-top:32px }
   .v-question { font-size:clamp(27px,7.7vw,38px) }
