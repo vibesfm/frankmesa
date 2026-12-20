@@ -358,3 +358,28 @@ p { text-wrap: pretty }
   .hero-portrait { max-width: 300px }
   .about-statement, .principles h2 { position: static }
 }
+
+/* Verunto */
+.visibility { --ink:#101c18; background:#f4f2e9; color:var(--ink); border-block:1px solid #101c1817 }
+.visibility-grid, .visibility-services { display:grid; grid-template-columns:1fr 1fr; gap:6% }
+.visibility-grid p { color:#414942; margin-top:19px; max-width:54ch }
+.visibility-grid h2 em { color:#446251 }
+.visibility .button { margin-top:26px }
+.visibility .button span { font-size:20px; line-height:1 }
+.visibility-art { background:radial-gradient(ellipse at top right,#324e40,transparent 75%),#101c18; color:#f4f2e9; position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(28px,3.4vw,52px); gap:40px }
+.visibility-art>svg { position:absolute; width:100%; top:-31%; right:-36%; opacity:.075; transform:rotate(-12deg); z-index:-1 }
+.v-brand { display:flex; align-items:center; gap:8px; font:500 30px/1 var(--serif); letter-spacing:-.055em }
+.v-brand svg { width:42px; margin-left:-4px }
+.v-question { font:400 clamp(34px,3.2vw,48px)/1.09 var(--serif); letter-spacing:-.045em; max-width:16ch; text-wrap:balance }
+.v-question i { color:#bed2bc }
+.v-domain { display:flex; align-items:center; justify-content:space-between; font-size:14px; border-top:1px solid #ffffff45; padding-top:14px }
+.v-domain span { font-size:24px; line-height:1 }
+.visibility-services { grid-template-columns:repeat(3,1fr); gap:4%; margin-top:52px }
+.visibility-services>div { border-top:1px solid #adb8ac; padding-top:19px }
+.visibility-services h3 { font:500 clamp(24px,2vw,30px)/1.2 var(--serif); letter-spacing:-.04em }
+.visibility-services p { color:#414942; font-size:15px; margin-top:9px }
+@media(max-width:760px) {
+  .visibility-grid,.visibility-services { grid-template-columns:1fr; gap:28px }
+  .visibility-services { margin-top:32px }
+  .v-question { font-size:clamp(27px,7.7vw,38px) }
+}

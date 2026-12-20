@@ -99,10 +99,10 @@
         ...(String(data.get('company')).trim() ? [`Company: ${String(data.get('company')).trim()}`] : []),
         `Reason: ${data.get('reason')}`
       ].join('\r\n');
-      const subject = `${data.get('reason')} — ${String(data.get('name')).trim()}`;
-      const mailto = `mailto:frank@franklyaf.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const subject = `${data.get('reason')} | ${String(data.get('name')).trim()}`;
+      const mailto = `mailto:frank@verunto.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       const status = document.querySelector('#form-status');
-      status.textContent = 'Review and send the draft in your email app. If it didn’t open, copy your message and email frank@franklyaf.com directly.';
+      status.textContent = 'Review and send the draft in your email app. If it didn’t open, copy your message and email frank@verunto.com directly.';
       window.location.href = mailto;
     });
   }
