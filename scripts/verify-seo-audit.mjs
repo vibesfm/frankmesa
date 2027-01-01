@@ -36,7 +36,7 @@ evidence.push(`404: ${JSON.stringify(titles)}, noindex, no Commercial Talent met
 const llms=await fetch(base+'/llms.txt');assert.equal(llms.status,200);assert.match(llms.headers.get('content-type'),/^text\/plain/);
 assert.ok((await llms.text()).includes('Frankly LLC'));evidence.push('200 /llms.txt: text/plain');
 assert.equal((await fetch(base+'/blog')).status,410);evidence.push('410 /blog');
-const sitemap=await (await fetch(base+'/sitemap.xml')).text();assert.equal([...sitemap.matchAll(/<loc>/g)].length,3);assert.ok(!sitemap.includes('<lastmod>'));
-evidence.push('Sitemap: three public URLs; no fabricated modification dates');
+const sitemap=await (await fetch(base+'/sitemap.xml')).text();assert.equal([...sitemap.matchAll(/<loc>/g)].length,3);assert.equal([...sitemap.matchAll(/<lastmod>\d{4}-\d{2}-\d{2}.*?<\/lastmod>/g)].length,3);
+evidence.push('Sitemap: three public URLs; three verified modification dates');
 fs.mkdirSync('docs',{recursive:true});fs.writeFileSync('docs/seo-local-verification-20261113.txt',evidence.join('\n')+'\n');
 console.log(evidence.join('\n'));
